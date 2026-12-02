@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingresar | DIGIVARY</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#129747;</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/extras.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-body">
+    <div class="auth-bg" aria-hidden="true">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+        <span class="crumb c1">&#127838;</span><span class="crumb c2">&#129360;</span><span class="crumb c3">&#127856;</span>
+        <span class="crumb c4">&#127850;</span><span class="crumb c5">&#129361;</span>
+    </div>
+
+    <main class="auth-wrap">
+        <a class="auth-back" href="index.html">&larr; Volver a la tienda</a>
+
+        <section class="auth-card" id="authCard" data-modo="login">
+            <div class="auth-head">
+                <span class="logo-badge auth-logo">&#129747;</span>
+                <h1 id="authTitulo">Bienvenido de vuelta</h1>
+                <p id="authSub">Ingresa para ver tus pedidos y comprar más rápido.</p>
+            </div>
+
+            <div class="auth-tabs" role="tablist">
+                <span class="tab-slider"></span>
+                <button type="button" role="tab" id="tabLogin" class="auth-tab active" aria-selected="true" data-modo="login">Iniciar sesión</button>
+                <button type="button" role="tab" id="tabRegistro" class="auth-tab" aria-selected="false" data-modo="registro">Crear cuenta</button>
+            </div>
+
+            <div class="auth-panels">
+                <!-- INICIAR SESIÓN -->
+                <form class="auth-form panel-login" id="formLogin" novalidate autocomplete="on">
+                    <div class="afield">
+                        <input type="email" id="loginEmail" name="email" placeholder=" " required autocomplete="username">
+                        <label for="loginEmail">Correo electrónico</label>
+                        <span class="afield-line"></span>
+                    </div>
+                    <div class="afield">
+                        <input type="password" id="loginPass" name="password" placeholder=" " required autocomplete="current-password">
+                        <label for="loginPass">Contraseña</label>
+                        <button type="button" class="eye" data-eye="loginPass" aria-label="Mostrar contraseña">&#128065;</button>
+                        <span class="afield-line"></span>
+                    </div>
+                    <p class="auth-msg" id="msgLogin" role="alert"></p>
+                    <button type="submit" class="btn btn-primary btn-block auth-submit" id="btnLogin">
+                        <span class="lbl">Entrar</span><span class="spin"></span><span class="check">&#10003;</span>
+                    </button>
+                    <p class="auth-switch">¿Aún no tienes cuenta? <a href="#" data-ir="registro">Crea una gratis</a></p>
+                </form>
+
+                <!-- CREAR CUENTA -->
+                <form class="auth-form panel-registro" id="formRegistro" novalidate autocomplete="on">
+                    <div class="afield">
+                        <input type="text" id="regNombre" name="nombre" placeholder=" " required minlength="2" maxlength="80" autocomplete="name">
+                        <label for="regNombre">Nombre completo</label>
+                        <span class="afield-line"></span>
+                    </div>
+                    <div class="afield">
+                        <input type="email" id="regEmail" name="email" placeholder=" " required autocomplete="email">
+                        <label for="regEmail">Correo electrónico</label>
+                        <span class="afield-line"></span>
+                    </div>
+                    <div class="afield">
+                        <input type="password" id="regPass" name="password" placeholder=" " required minlength="8" autocomplete="new-password">
+                        <label for="regPass">Contraseña (mín. 8 caracteres)</label>
+                        <button type="button" class="eye" data-eye="regPass" aria-label="Mostrar contraseña">&#128065;</button>
+                        <span class="afield-line"></span>
+                    </div>
+                    <div class="strength" id="fuerza" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                    <div class="afield">
+                        <input type="password" id="regPass2" name="password2" placeholder=" " required autocomplete="new-password">
+                        <label for="regPass2">Repite la contraseña</label>
+                        <span class="afield-line"></span>
+                    </div>
+                    <p class="auth-msg" id="msgRegistro" role="alert"></p>
+                    <button type="submit" class="btn btn-primary btn-block auth-submit" id="btnRegistro">
+                        <span class="lbl">Crear mi cuenta</span><span class="spin"></span><span class="check">&#10003;</span>
+                    </button>
+                    <p class="auth-switch">¿Ya tienes cuenta? <a href="#" data-ir="login">Inicia sesión</a></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/datos.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escríbenos | DIGIVARY</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#129747;</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/extras.css">
+    <link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a class="logo" href="index.html">
+                <span class="logo-badge">&#129747;</span>
+                <span class="logo-text">DIGIVARY<small>Panadería artesanal</small></span>
+            </a>
+            <nav class="main-nav" id="navMenu">
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Catálogo</a>
+                <a href="index.html#nosotros">Nosotros</a>
+                <a href="index.html#contacto">Contacto</a>
+                <a href="contacto.html" class="active">Escríbenos</a>
+                <a href="carrito.html" class="nav-cart">&#128722; Carrito <span class="cart-count" id="cartCount" hidden></span></a>
+            </nav>
+            <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">&#9776;</button>
+        </div>
+    </header>
+    <section class="page-hero">
+        <span class="kicker">Hablemos</span>
+        <h1>Escríbenos</h1>
+        <p>Consultas, pedidos por encargo y opiniones: cuéntanos y te respondemos lo antes posible.</p>
+    </section>
+
+    <main class="catalog-section container">
+        <div class="forms-wrap">
+            <div class="ftabs" role="tablist" id="ftabs">
+                <span class="ftab-slider"></span>
+                <button type="button" role="tab" class="ftab active" data-f="consulta" aria-selected="true">&#128172; Consulta</button>
+                <button type="button" role="tab" class="ftab" data-f="encargo" aria-selected="false">&#127874; Pedido por encargo</button>
+                <button type="button" role="tab" class="ftab" data-f="opinion" aria-selected="false">&#11088; Mi opinión</button>
+            </div>
+
+            <div class="form-card fpanel-card">
+                <div id="okBox" class="ok-box" hidden>
+                    <div class="ok-check">&#10003;</div>
+                    <h2 id="okTitulo">¡Mensaje enviado!</h2>
+                    <p id="okTexto"></p>
+                    <div class="ok-actions">
+                        <a id="okWa" class="btn btn-ghost-dark" target="_blank" rel="noopener noreferrer">Avisar por WhatsApp</a>
+                        <button type="button" class="btn btn-primary" id="okOtro">Enviar otro</button>
+                    </div>
+                </div>
+
+                <!-- CONSULTA -->
+                <form class="iform on" id="f-consulta" data-tipo="consulta" novalidate>
+                    <h2>Envíanos tu consulta</h2>
+                    <p class="fsub">¿Dudas sobre productos, precios o delivery? Escríbenos.</p>
+                    <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <div class="field"><label for="c-nombre">Nombre completo *</label><input id="c-nombre" name="nombre" maxlength="120" required autocomplete="name"></div>
+                    <div class="field-row">
+                        <div class="field"><label for="c-email">Correo electrónico *</label><input id="c-email" name="email" type="email" maxlength="120" required autocomplete="email"></div>
+                        <div class="field"><label for="c-tel">Teléfono / celular</label><input id="c-tel" name="telefono" type="tel" maxlength="20" autocomplete="tel" placeholder="Ej. 998 877 665"></div>
+                    </div>
+                    <div class="field"><label for="c-asunto">Asunto *</label>
+                        <select id="c-asunto" name="asunto" required><option value="">Elige un tema…</option><option>Información de productos</option><option>Precios y promociones</option><option>Delivery y horarios</option><option>Reclamo o sugerencia</option><option>Otro</option></select></div>
+                    <div class="field"><label for="c-msg">Mensaje * <span class="count" data-for="c-msg">0/1000</span></label><textarea id="c-msg" name="mensaje" rows="5" maxlength="1000" required></textarea></div>
+                    <p class="ferr" role="alert"></p>
+                    <button class="btn btn-primary btn-block fsubmit" type="submit"><span class="lbl">Enviar consulta</span><span class="spin"></span></button>
+                </form>
+
+                <!-- ENCARGO -->
+                <form class="iform" id="f-encargo" data-tipo="encargo" novalidate>
+                    <h2>Pedido por encargo</h2>
+                    <p class="fsub">Tortas, bocaditos y panes para tus celebraciones. Pide con anticipación.</p>
+                    <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <div class="field"><label for="e-nombre">Nombre completo *</label><input id="e-nombre" name="nombre" maxlength="120" required autocomplete="name"></div>
+                    <div class="field-row">
+                        <div class="field"><label for="e-tel">Teléfono / celular *</label><input id="e-tel" name="telefono" type="tel" maxlength="20" required pattern="[0-9+ ]{6,15}" autocomplete="tel"></div>
+                        <div class="field"><label for="e-email">Correo electrónico</label><input id="e-email" name="email" type="email" maxlength="120" autocomplete="email"></div>
+                    </div>
+                    <div class="field-row">
+                        <div class="field"><label for="e-tipo">¿Qué necesitas? *</label>
+                            <select id="e-tipo" name="tipo" required><option value="">Elige…</option><option>Torta personalizada</option><option>Bocaditos y salados</option><option>Panes artesanales por docena</option><option>Empanadas por mayor</option><option>Catering / evento</option></select></div>
+                        <div class="field"><label for="e-porc">Porciones o cantidad *</label><input id="e-porc" name="cantidad" type="number" min="1" max="1000" required></div>
+                    </div>
+                    <div class="field-row">
+                        <div class="field"><label for="e-fecha">Fecha de entrega *</label><input id="e-fecha" name="fechaEntrega" type="date" required></div>
+                        <div class="field"><label for="e-modo">Entrega *</label>
+                            <select id="e-modo" name="entrega" required><option>Recojo en tienda</option><option>Delivery</option></select></div>
+                    </div>
+                    <div class="field"><label for="e-det">Detalles del pedido * <span class="count" data-for="e-det">0/1000</span></label><textarea id="e-det" name="mensaje" rows="4" maxlength="1000" required placeholder="Sabor, decoración, dedicatoria, alergias…"></textarea></div>
+                    <p class="ferr" role="alert"></p>
+                    <button class="btn btn-primary btn-block fsubmit" type="submit"><span class="lbl">Solicitar pedido por encargo</span><span class="spin"></span></button>
+                </form>
+
+                <!-- OPINIÓN -->
+                <form class="iform" id="f-opinion" data-tipo="opinion" novalidate>
+                    <h2>Cuéntanos tu experiencia</h2>
+                    <p class="fsub">Tu opinión nos ayuda a hornear mejor cada día.</p>
+                    <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <fieldset class="stars" id="stars"><legend>Tu valoración *</legend>
+                        <div class="star-row">
+                        <input type="radio" name="valoracion" id="s5" value="5"><label for="s5" title="Excelente">&#9733;</label>
+                        <input type="radio" name="valoracion" id="s4" value="4"><label for="s4" title="Muy bueno">&#9733;</label>
+                        <input type="radio" name="valoracion" id="s3" value="3"><label for="s3" title="Bueno">&#9733;</label>
+                        <input type="radio" name="valoracion" id="s2" value="2"><label for="s2" title="Regular">&#9733;</label>
+                        <input type="radio" name="valoracion" id="s1" value="1"><label for="s1" title="Malo">&#9733;</label>
+                        </div>
+                        <span class="star-txt" id="starTxt">Toca las estrellas</span>
+                    </fieldset>
+                    <div class="field-row">
+                        <div class="field"><label for="o-nombre">Tu nombre *</label><input id="o-nombre" name="nombre" maxlength="120" required autocomplete="name"></div>
+                        <div class="field"><label for="o-prod">¿Sobre qué producto?</label><select id="o-prod" name="asunto"><option value="">General (atención, local…)</option></select></div>
+                    </div>
+                    <div class="field"><label for="o-email">Correo (opcional)</label><input id="o-email" name="email" type="email" maxlength="120" autocomplete="email"></div>
+                    <div class="field"><label for="o-msg">Tu comentario * <span class="count" data-for="o-msg">0/600</span></label><textarea id="o-msg" name="mensaje" rows="4" maxlength="600" required></textarea></div>
+                    <p class="ferr" role="alert"></p>
+                    <button class="btn btn-primary btn-block fsubmit" type="submit"><span class="lbl">Enviar opinión</span><span class="spin"></span></button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="f-brand">
+                <span class="logo-text">DIGIVARY</span>
+                <p>El verdadero sabor artesanal, horneado con amor y la mejor tradición cada mañana.</p>
+            </div>
+            <div>
+                <h4 class="f-title">Enlaces</h4>
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Catálogo</a>
+                <a href="carrito.html">Carrito</a>
+                <a href="index.html#contacto">Contacto</a>
+                <a href="contacto.html">Escríbenos</a>
+            </div>
+            <div>
+                <h4 class="f-title">Horario</h4>
+                <ul>
+                    <li data-horario-texto>Lun – Vie: 6:00 a. m. – 9:00 a. m.</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="f-title">Ubicación</h4>
+                <ul>
+                    <li>Castilla, Piura, Perú</li>
+                    <li>Atención en local y delivery</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>Panaderia DIGIVARY</span>
+    </div>
+</footer>
+
+        <script src="js/datos.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/contacto.js"></script>
+</body>
+</html>

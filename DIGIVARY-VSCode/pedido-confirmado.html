@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido confirmado | DIGIVARY</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#129747;</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/extras.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a class="logo" href="index.html">
+                <span class="logo-badge">&#129747;</span>
+                <span class="logo-text">DIGIVARY<small>Panadería artesanal</small></span>
+            </a>
+            <nav class="main-nav" id="navMenu">
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Catálogo</a>
+                <a href="index.html#nosotros">Nosotros</a>
+                <a href="index.html#contacto">Contacto</a>
+                <a href="contacto.html">Escríbenos</a>
+                <a href="carrito.html" class="nav-cart">&#128722; Carrito <span class="cart-count" id="cartCount" hidden></span></a>
+            </nav>
+            <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">&#9776;</button>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <span class="kicker">¡Gracias por tu compra!</span>
+        <h1>Pedido confirmado</h1>
+        <p>Tu pedido quedó registrado y ya está en cola de horneado.</p>
+    </section>
+
+    <main class="catalog-section container" id="pedidoMain"></main>
+
+    <footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="f-brand">
+                <span class="logo-text">DIGIVARY</span>
+                <p>El verdadero sabor artesanal, horneado con amor y la mejor tradición cada mañana.</p>
+            </div>
+            <div>
+                <h4 class="f-title">Enlaces</h4>
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Catálogo</a>
+                <a href="carrito.html">Carrito</a>
+                <a href="index.html#contacto">Contacto</a>
+                <a href="contacto.html">Escríbenos</a>
+            </div>
+            <div>
+                <h4 class="f-title">Horario</h4>
+                <ul>
+                    <li data-horario-texto>Lun – Vie: 6:00 a. m. – 9:00 a. m.</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="f-title">Ubicación</h4>
+                <ul>
+                    <li>Castilla, Piura, Perú</li>
+                    <li>Atención en local y delivery</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>Panaderia DIGIVARY</span>
+    </div>
+</footer>
+
+    <script src="js/datos.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/pedido.js"></script>
+</body>
+</html>

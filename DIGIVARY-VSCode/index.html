@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panadería DIGIVARY — Pan artesanal de masa madre, repostería fresca y salados horneados cada día. Pide online con delivery.">
+    <title>Panadería DIGIVARY</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#129747;</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/extras.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a class="logo" href="index.html">
+                <span class="logo-badge">&#129747;</span>
+                <span class="logo-text">DIGIVARY<small>Panadería artesanal</small></span>
+            </a>
+            <nav class="main-nav" id="navMenu">
+                <a href="index.html" class="active">Inicio</a>
+                <a href="productos.html">Catálogo</a>
+                <a href="index.html#nosotros">Nosotros</a>
+                <a href="index.html#contacto">Contacto</a>
+                <a href="contacto.html">Escríbenos</a>
+                <a href="carrito.html" class="nav-cart">&#128722; Carrito <span class="cart-count" id="cartCount" hidden></span></a>
+            </nav>
+            <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">&#9776;</button>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="hero-inner">
+            <span class="kicker">Panadería artesanal · Catilla, Piura</span>
+            <h1>El aroma del pan <em>recién horneado</em>, todos los días</h1>
+            <p>En DIGIVARY amasamos con masa madre y fermentación lenta para lograr el sabor, la textura y el olor que hacen que volver sea irresistible. Ahora puedes pedir online y recibirlo en tu puerta.</p>
+            <div class="hero-actions">
+                <a href="productos.html" class="btn btn-primary">Ver Catálogo</a>
+                <a href="#nosotros" class="btn btn-ghost">Conócenos</a>
+            </div>
+            <div class="hero-badges">
+                <span>🌱 Masa madre tradicional</span>
+                <span>🔥 Horneado cada mañana</span>
+                <span>🛵 Delivery en Catilla</span>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <section class="section" id="nosotros">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="kicker">Nuestra esencia</span>
+                    <h2>¿Por qué elegir DIGIVARY?</h2>
+                    <p>Tres razones por las que cada mañana nuestras bandejas se llenan primero de sonrisas y después de pan.</p>
+                </div>
+
+                <div class="features-grid">
+                    <article class="feature-card reveal">
+                        <div class="feature-icon">🌱</div>
+                        <h3>Masa Madre Tradicional</h3>
+                        <p>Elaboramos nuestros panes con fermentación lenta y natural para lograr el mejor aroma, una corteza crujiente y una miga suave y fácil de digerir.</p>
+                    </article>
+                    <article class="feature-card reveal">
+                        <div class="feature-icon">🥐</div>
+                        <h3>Repostería Fresca</h3>
+                        <p>Pasteles, croissants y galletas horneadas diariamente con insumos seleccionados: mantequilla real, frutas de estación y chocolate de calidad.</p>
+                    </article>
+                    <article class="feature-card reveal">
+                        <div class="feature-icon">🛵</div>
+                        <h3>Pide y Recibe</h3>
+                        <p>Arma tu pedido desde el catálogo, completa el carrito y recíbelo en tu puerta. Pagas en efectivo o con tu app favorita.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="kicker">Nuestros productos</span>
+                    <h2>Explora por categoría</h2>
+                    <p>Haz clic en una categoría para ver su catálogo completo, cargado en vivo desde nuestra base de datos.</p>
+                </div>
+
+                <div class="categories-grid">
+                    <a class="category-card reveal" href="productos.html?categoria=1">
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=70" alt="Panes artesanales de la casa">
+                        <div class="category-info">
+                            <h3>Panadería Artesanal</h3>
+                            <span>Ver productos</span>
+                        </div>
+                    </a>
+                    <a class="category-card reveal" href="productos.html?categoria=2">
+                        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=70" alt="Repostería fresca">
+                        <div class="category-info">
+                            <h3>Pastelería y Repostería</h3>
+                            <span>Ver productos</span>
+                        </div>
+                    </a>
+                    <a class="category-card reveal" href="productos.html?categoria=3">
+                        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=70" alt="Empanadas y salados">
+                        <div class="category-info">
+                            <h3>Empanadas y Salados</h3>
+                            <span>Ver productos</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="contacto">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="kicker">Visítanos</span>
+                    <h2>Encuéntranos aquí</h2>
+                    <p>El café está listo y el pan aún sale caliente del horno. Ven por tu porción o pídelo a domicilio.</p>
+                </div>
+
+                <div class="location-grid">
+                    <div class="map-wrapper reveal">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3973.4816025687983!2d-80.59362712501752!3d-5.186707694790823!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x904a115f42447f3f%3A0xddd556d42f613cb8!2sDIGIVARY!5e0!3m2!1ses-419!2spe!4v1791245095549!5m2!1ses-419!2spe"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            title="Ubicación de la Panadería DIGIVARY">
+                        </iframe>
+                    </div>
+
+                    <div class="info-card reveal">
+                        <h3>Horarios y contacto</h3>
+                        <div class="info-row">
+                            <span class="ico">🕰</span>
+                            <div>
+                                <strong>Horario de atención</strong>
+                                <table class="schedule">
+                                    <tr><td data-horario-dias>Lunes a viernes</td><td data-horario-horas>6:00 a. m. – 9:00 a. m.</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="info-row">
+                            <span class="ico">📍</span>
+                            <div>
+                                <strong>Dónde estamos</strong>
+                                <p>Castilla, Piura, Perú. Encuéntranos en el mapa o búscanos como «DIGIVARY» en Google Maps.</p>
+                            </div>
+                        </div>
+                        <div class="info-row">
+                            <span class="ico">🛒</span>
+                            <div>
+                                <strong>Pedidos online</strong>
+                                <p>Del catálogo a tu puerta: elige tus productos, completa el checkout y nosotros horneamos el resto.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="f-brand">
+                <span class="logo-text">DIGIVARY</span>
+                <p>El verdadero sabor artesanal, horneado con amor y la mejor tradición cada mañana.</p>
+            </div>
+            <div>
+                <h4 class="f-title">Enlaces</h4>
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Catálogo</a>
+                <a href="carrito.html">Carrito</a>
+                <a href="index.html#contacto">Contacto</a>
+                <a href="contacto.html">Escríbenos</a>
+            </div>
+            <div>
+                <h4 class="f-title">Horario</h4>
+                <ul>
+                    <li data-horario-texto>Lun – Vie: 6:00 a. m. – 9:00 a. m.</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="f-title">Ubicación</h4>
+                <ul>
+                    <li>Castilla, Piura, Perú</li>
+                    <li>Atención en local y delivery</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>Panaderia DIGIVARY</span>
+    </div>
+</footer>
+
+
+    <script src="js/datos.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+</html>

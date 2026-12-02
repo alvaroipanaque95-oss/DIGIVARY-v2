@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar compra | DIGIVARY</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#129747;</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/extras.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a class="logo" href="index.html">
+                <span class="logo-badge">&#129747;</span>
+                <span class="logo-text">DIGIVARY<small>Panadería artesanal</small></span>
+            </a>
+            <nav class="main-nav" id="navMenu">
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Catálogo</a>
+                <a href="index.html#nosotros">Nosotros</a>
+                <a href="index.html#contacto">Contacto</a>
+                <a href="contacto.html">Escríbenos</a>
+                <a href="carrito.html" class="nav-cart active">&#128722; Carrito <span class="cart-count" id="cartCount" hidden></span></a>
+            </nav>
+            <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">&#9776;</button>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <span class="kicker">Último paso</span>
+        <h1>Finalizar compra</h1>
+        <p>Completa tus datos de entrega: nuestro horno empezará a trabajar en tu pedido.</p>
+    </section>
+
+    <main class="catalog-section container">
+        <div class="checkout-grid">
+
+            <section class="form-card">
+                <h2>Datos de entrega</h2>
+                <div id="avisoHorario"></div>
+                <form id="formPedido">
+
+                    <div class="field">
+                        <label for="nombreCliente">Nombre completo *</label>
+                        <input type="text" id="nombreCliente" name="nombreCliente"
+                               required minlength="5" maxlength="120"
+                               placeholder="Ej. María Pérez Quispe">
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="email">Correo electrónico *</label>
+                            <input type="email" id="email" name="email"
+                                   required maxlength="120"
+                                   placeholder="tucorreo@ejemplo.com">
+                        </div>
+                        <div class="field">
+                            <label for="telefono">Teléfono / celular *</label>
+                            <input type="tel" id="telefono" name="telefono"
+                                   required pattern="[0-9+ ]{6,15}"
+                                   title="Solo números, espacios y + (entre 6 y 15 dígitos)"
+                                   placeholder="Ej. 998 877 665">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>¿Cómo quieres recibir tu pedido? *</label>
+                        <div class="opt-cards" id="tipoEntrega">
+                            <label class="opt"><input type="radio" name="tipoEntrega" value="Delivery" checked>
+                                <span><b>&#128757; Delivery</b><small>Te lo llevamos · con costo de envío</small></span></label>
+                            <label class="opt"><input type="radio" name="tipoEntrega" value="Tienda">
+                                <span><b>&#127980; Recojo en tienda</b><small>Sin costo · te damos un código</small></span></label>
+                        </div>
+                    </div>
+
+                    <div id="bloqueDelivery">
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="ciudad">Ciudad / distrito *</label>
+                                <select id="ciudad" name="ciudad" required></select>
+                            </div>
+                            <div class="field">
+                                <label>Costo de envío</label>
+                                <div class="envio-chip" id="envioChip">—</div>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="direccion">Dirección de entrega *</label>
+                            <input type="text" id="direccion" name="direccion"
+                                   required minlength="8" maxlength="200"
+                                   placeholder="Ej. Av. Guardia Civil 123, Dpto 4">
+                        </div>
+                    </div>
+                    <div id="bloqueTienda" class="info-box" hidden>
+                        &#127970; Al confirmar te generaremos un <strong>código de recojo</strong>. Muéstralo en tienda para retirar tu pedido.
+                    </div>
+
+                    <div class="field">
+                        <label for="hora">Hora de entrega o recojo *</label>
+                        <select id="hora" name="hora" required></select>
+                    </div>
+
+                    <div class="field">
+                        <label for="metodoPago">Método de pago *</label>
+                        <select id="metodoPago" name="metodoPago" required>
+                            <option value="Efectivo (contra entrega)">Efectivo (contra entrega)</option>
+                            <option value="Yape">Yape</option>
+                            <option value="Plin">Plin</option>
+                            <option value="Transferencia bancaria">Transferencia bancaria</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" id="btnConfirmar">Confirmar pedido</button>
+                    <a href="carrito.html" class="summary-back">Volver al carrito</a>
+                </form>
+            </section>
+
+            <aside class="cart-summary">
+                <h3>Tu pedido</h3>
+                <ul class="mini-list" id="miniLista"></ul>
+                <div class="summary-row"><span>Subtotal</span><strong id="subCheckout"></strong></div>
+                <div class="summary-row"><span id="envioLabel">Envío</span><strong id="envioCheckout">—</strong></div>
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <strong id="totalCheckout"></strong>
+                </div>
+                <p class="summary-note">Validamos stock, hora y zona al confirmar. Coordinaremos al teléfono indicado; el pago contra entrega se realiza al recibir tu pedido.</p>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="f-brand">
+                <span class="logo-text">DIGIVARY</span>
+                <p>El verdadero sabor artesanal, horneado con amor y la mejor tradición cada mañana.</p>
+            </div>
+            <div>
+                <h4 class="f-title">Enlaces</h4>
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Catálogo</a>
+                <a href="carrito.html">Carrito</a>
+                <a href="index.html#contacto">Contacto</a>
+                <a href="contacto.html">Escríbenos</a>
+            </div>
+            <div>
+                <h4 class="f-title">Horario</h4>
+                <ul>
+                    <li data-horario-texto>Lun – Vie: 6:00 a. m. – 9:00 a. m.</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="f-title">Ubicación</h4>
+                <ul>
+                    <li>Castilla, Piura, Perú</li>
+                    <li>Atención en local y delivery</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>Panaderia DIGIVARY</span>
+    </div>
+</footer>
+
+    <script src="js/datos.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

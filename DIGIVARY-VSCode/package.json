@@ -1,0 +1,8 @@
+{
+  "name": "digivary",
+  "version": "6.0.0",
+  "description": "DIGIVARY - tienda de panadería con panel de administración",
+  "private": true,
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
